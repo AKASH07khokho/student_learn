@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, BookOpen, Users } from 'lucide-react'
 import api from '../api/axios'
+import { FALLBACK_COURSES } from '../data/fallbackCourses'
 
 export default function CoursesPage() {
-  const [courses, setCourses] = useState([])
+  const [courses, setCourses] = useState(FALLBACK_COURSES)
   const [categories, setCategories] = useState([])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')

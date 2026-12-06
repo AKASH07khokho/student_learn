@@ -2,14 +2,19 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, Award, Video, ArrowRight, Users, CheckCircle } from 'lucide-react'
 import api from '../api/axios'
+import { FALLBACK_COURSES } from '../data/fallbackCourses'
 
 export default function HomePage() {
-  const [courses, setCourses] = useState([])
+  const [courses, setCourses] = useState(FALLBACK_COURSES.slice(0, 3))
 
   useEffect(() => {
     api
       .get('/courses')
-      .then((res) => setCourses((res.data.courses || []).slice(0, 3)))
+      .then((res) => {
+        if (res.data.courses?.length) {
+          setCourses(res.data.courses.slice(0, 3))
+        }
+      })
       .catch(() => {})
   }, [])
 
